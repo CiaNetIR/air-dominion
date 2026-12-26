@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+
+@source "./**/*.{ts,tsx}";
+
+@theme {
+  --color-ink: #0c1210;
+  --color-panel: #141c18;
+  --color-paper: #e7f0e6;
+  --color-mist: #93a89a;
+  --color-amber: #e3a008;
+  --color-alert: #d4523e;
+  --color-line: #2a3a32;
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-display: "Barlow Condensed", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+@utility hud-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}

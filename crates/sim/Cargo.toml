@@ -1,0 +1,18 @@
+[package]
+name = "air-dominion-sim"
+version = "0.1.0"
+edition = "2021"
+description = "AIR DOMINION flight dynamics, combat, and mission simulation"
+license = "MIT"
+publish = false
+
+[lib]
+name = "air_dominion_sim"
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[profile.release]
+lto = "thin"
+opt-level = "s"
+codegen-units = 1
+panic = "abort"
