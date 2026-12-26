@@ -1,0 +1,32 @@
+name: Bug
+description: Flight, combat, render, or build defect
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Aircraft, mission, and what you pressed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Flight model
+        - Controls
+        - Combat
+        - Rendering
+        - Audio
+        - UI
+        - Build or deploy
+    validations:
+      required: true

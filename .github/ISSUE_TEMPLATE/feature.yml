@@ -1,0 +1,18 @@
+name: Feature
+description: Propose a system that fits the existing sim contract
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: player
+    attributes:
+      label: What the player can do
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Which module owns it
+      description: Simulation belongs in crates/sim. The browser only reads the state buffer and draws.
+    validations:
+      required: true

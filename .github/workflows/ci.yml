@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: Rust sim
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates/sim
+      - name: Format
+        run: cargo fmt --manifest-path crates/sim/Cargo.toml --check
+      - name: Clippy
+        run: cargo clippy --manifest-path crates/sim/Cargo.toml --all-targets -- -D warnings
+      - name: Unit tests
+        run: cargo test --manifest-path crates/sim/Cargo.toml
+      - name: WASM
+        run: cargo build --manifest-path crates/sim/Cargo.toml --release --target wasm32-unknown-unknown
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build flight core
+        run: |
+          cargo build --manifest-path crates/sim/Cargo.toml --release --target wasm32-unknown-unknown
+          mkdir -p public/sim
+          cp crates/sim/target/wasm32-unknown-unknown/release/air_dominion_sim.wasm public/sim/air_dominion_sim.wasm
+      - name: Install
+        run: npm ci
+      - name: Layout and WASM smoke
+        run: node --test tests/layout-contract.mjs tests/wasm-smoke.mjs
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Pages bundle
+        run: npx vite build --config vite.pages.config.ts
