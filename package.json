@@ -2,6 +2,7 @@
   "name": "air-dominion",
   "description": "AIR DOMINION — original browser combat flight simulator. Rust simulation, WebGL2 presentation.",
   "private": true,
+  "packageManager": "npm@11.21.1",
   "sideEffects": false,
   "type": "module",
   "overrides": {

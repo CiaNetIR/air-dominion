@@ -26,6 +26,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Pin npm
+        run: corepack enable && corepack prepare npm@11.21.1 --activate
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
       - name: Flight core
         run: |
           cargo build --manifest-path crates/sim/Cargo.toml --release --target wasm32-unknown-unknown
