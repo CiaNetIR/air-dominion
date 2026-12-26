@@ -76,6 +76,19 @@ Headless Chromium, medium preset, WebGL2, during that intercept:
 
 This is a software-GL preview figure. It is not a measured 60 fps result on a desktop GPU. Do not quote it as one.
 
-## Not run here
+## GitHub
 
-GitHub Actions and the public Pages URL are verified only after the push, and only if this report is updated or the delivery note says they were fetched. A workflow file alone is not a pass.
+Remote: https://github.com/CiaNetIR/air-dominion (public, `main`).
+
+Run `51939291395` on commit `e4753e1` — **CI success**. Both jobs passed: Rust (fmt, clippy `-D warnings`, 15 tests, wasm32 release) and Web (wasm smoke, typecheck, Pages bundle). Earlier pushes failed in `npm ci` until `lru-cache@11.6.8` was added to the lock. That failure is fixed on this commit.
+
+Pages workflow `51939291348` built the site and uploaded the artifact, then **deploy failed**:
+
+```text
+Failed to create deployment (status: 404)
+Ensure GitHub Pages has been enabled:
+https://github.com/CiaNetIR/air-dominion/settings/pages
+```
+
+Creating the Pages site from this environment returned `403 Resource not accessible by integration`. The token can push code and run Actions. It cannot turn Pages on. The live URL was requested and is not serving the game until Pages is set to **GitHub Actions** in that settings page. Do not treat https://cianetir.github.io/air-dominion/ as verified.
+
